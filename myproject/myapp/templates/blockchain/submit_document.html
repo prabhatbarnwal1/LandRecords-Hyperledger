@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Submit Land Document - Blockchain{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fas fa-file-upload"></i> Submit Land Document to Blockchain</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>New Simplified Process:</strong> Your document will be submitted directly to the blockchain.
+                        A single verifier will review and approve/reject it. No more multi-level approvals!
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <h5 class="mt-4">Personal Details</h5>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="full_name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="full_name" name="full_name" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone_number" class="form-label">Phone Number *</label>
+                                <input type="text" class="form-control" id="phone_number" name="phone_number" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="aadhar_number" class="form-label">Aadhar Number *</label>
+                                <input type="text" class="form-control" id="aadhar_number" name="aadhar_number" maxlength="12" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="dob" class="form-label">Date of Birth *</label>
+                                <input type="date" class="form-control" id="dob" name="dob" required>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4">Land Details</h5>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="owner_name" class="form-label">Owner Name *</label>
+                                <input type="text" class="form-control" id="owner_name" name="owner_name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="survey_number" class="form-label">Survey Number *</label>
+                                <input type="text" class="form-control" id="survey_number" name="survey_number" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="area" class="form-label">Area (sq.ft / acres) *</label>
+                                <input type="text" class="form-control" id="area" name="area" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="address" class="form-label">Property Address *</label>
+                                <input type="text" class="form-control" id="address" name="address" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="city" class="form-label">City *</label>
+                                <input type="text" class="form-control" id="city" name="city" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="state" class="form-label">State *</label>
+                                <input type="text" class="form-control" id="state" name="state" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="pincode" class="form-label">Pincode *</label>
+                                <input type="text" class="form-control" id="pincode" name="pincode" maxlength="6" required>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4">Document Upload</h5>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="document" class="form-label">Upload Supporting Document (PDF) *</label>
+                                <input type="file" class="form-control" id="document" name="document" accept=".pdf" required>
+                                <small class="text-muted">This document will be stored on IPFS (decentralized storage)</small>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning mt-3">
+                            <strong><i class="fas fa-info-circle"></i> Note:</strong> 
+                            Once submitted, your document will be immutably recorded on the blockchain.
+                            Please ensure all information is accurate.
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane"></i> Submit to Blockchain
+                            </button>
+                            <a href="{% url 'citizen_dashboard' %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Land Document Receipt - {{ document.receipt_number }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin: 0;
+        }
+        .header p {
+            color: #7f8c8d;
+            margin: 5px 0;
+        }
+        .receipt-info {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section h3 {
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        table td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+        .verification-stamp {
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px solid #27ae60;
+            background: #d5f4e6;
+            text-align: center;
+        }
+        .blockchain-hash {
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            word-break: break-all;
+            background: #f8f9fa;
+            padding: 10px;
+            border-left: 3px solid #3498db;
+            margin: 10px 0;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>LAND DOCUMENT RECEIPT</h1>
+        <p>Blockchain-Verified Land Registration System</p>
+        <p>Government of India - Digital Land Records</p>
+    </div>
+
+    <div class="receipt-info">
+        <table>
+            <tr>
+                <td><strong>Receipt Number:</strong></td>
+                <td><strong style="font-size: 18px; color: #e74c3c;">{{ document.receipt_number }}</strong></td>
+            </tr>
+            <tr>
+                <td>Issue Date:</td>
+                <td>{{ generated_at|date:"F d, Y" }}</td>
+            </tr>
+            <tr>
+                <td>Status:</td>
+                <td><strong style="color: #27ae60;">VERIFIED & APPROVED</strong></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>Citizen Information</h3>
+        <table>
+            <tr>
+                <td>Full Name</td>
+                <td>{{ document.full_name }}</td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td>{{ document.email }}</td>
+            </tr>
+            <tr>
+                <td>Phone Number</td>
+                <td>{{ document.phone_number }}</td>
+            </tr>
+            <tr>
+                <td>Aadhar Number</td>
+                <td>{{ document.aadhar_number }}</td>
+            </tr>
+            <tr>
+                <td>Date of Birth</td>
+                <td>{{ document.dob|date:"F d, Y" }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>Land Details</h3>
+        <table>
+            <tr>
+                <td>Owner Name</td>
+                <td>{{ document.owner_name }}</td>
+            </tr>
+            <tr>
+                <td>Survey Number</td>
+                <td>{{ document.survey_number }}</td>
+            </tr>
+            <tr>
+                <td>Area</td>
+                <td>{{ document.area }}</td>
+            </tr>
+            <tr>
+                <td>Property Address</td>
+                <td>{{ document.address }}</td>
+            </tr>
+            <tr>
+                <td>City, State</td>
+                <td>{{ document.city }}, {{ document.state }}</td>
+            </tr>
+            <tr>
+                <td>Pincode</td>
+                <td>{{ document.pincode }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>Verification Details</h3>
+        <table>
+            <tr>
+                <td>Verified By</td>
+                <td>{{ document.verified_by.get_full_name|default:document.verified_by.username }}</td>
+            </tr>
+            <tr>
+                <td>Verifier ID</td>
+                <td>{{ document.verified_by.verifier_id|default:"N/A" }}</td>
+            </tr>
+            <tr>
+                <td>Verification Date</td>
+                <td>{{ document.verified_at|date:"F d, Y H:i" }}</td>
+            </tr>
+            <tr>
+                <td>Remarks</td>
+                <td>{{ document.verifier_remarks|default:"Approved" }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>Blockchain Authentication</h3>
+        <p><strong>Blockchain Transaction ID:</strong></p>
+        <div class="blockchain-hash">{{ document.blockchain_tx_id|default:"Pending" }}</div>
+        
+        {% if document.ipfs_hash %}
+        <p><strong>IPFS Document Hash:</strong></p>
+        <div class="blockchain-hash">{{ document.ipfs_hash }}</div>
+        <p style="font-size: 12px; color: #7f8c8d;">
+            Verify document authenticity at: https://gateway.pinata.cloud/ipfs/{{ document.ipfs_hash }}
+        </p>
+        {% endif %}
+    </div>
+
+    <div class="verification-stamp">
+        <h2 style="color: #27ae60; margin: 0;">✓ VERIFIED</h2>
+        <p style="margin: 5px 0;">This document has been verified and approved on blockchain</p>
+        <p style="margin: 5px 0; font-size: 12px;">Hyperledger Fabric Land Record System</p>
+    </div>
+
+    <div class="footer">
+        <p><strong>Important Notice:</strong></p>
+        <p>This receipt is digitally verified and stored on blockchain. It is tamper-proof and immutable.</p>
+        <p>For verification, visit our portal with Receipt Number: <strong>{{ document.receipt_number }}</strong></p>
+        <p style="margin-top: 10px;">Generated on {{ generated_at|date:"F d, Y H:i:s" }}</p>
+    </div>
+</body>
+</html>

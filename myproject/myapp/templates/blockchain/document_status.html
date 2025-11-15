@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Document Status - {{ document.receipt_number }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .status-submitted { background: #f39c12; color: white; }
+        .status-verified { background: #27ae60; color: white; }
+        .status-rejected { background: #e74c3c; color: white; }
+        
+        .timeline {
+            margin: 30px 0;
+            padding-left: 20px;
+            border-left: 3px solid #3498db;
+        }
+        .timeline-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 5px;
+        }
+        .blockchain-info {
+            background: #d5f4e6;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .info-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #7f8c8d;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        .info-value {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+        code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Document Status</h1>
+            <h2>Receipt #{{ document.receipt_number }}</h2>
+            <div class="status-badge status-{{ document.status }}">
+                {{ document.get_status_display|upper }}
+            </div>
+        </div>
+
+        <div class="blockchain-info">
+            <h3>🔗 Blockchain Information</h3>
+            <p><strong>Transaction ID:</strong> <code>{{ document.blockchain_tx_id|default:"Pending" }}</code></p>
+            {% if document.ipfs_hash %}
+            <p><strong>IPFS Hash:</strong> <code>{{ document.ipfs_hash }}</code></p>
+            <p><a href="{{ ipfs_url }}" target="_blank">View Document on IPFS →</a></p>
+            {% endif %}
+        </div>
+
+        <h3>Personal Information</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Full Name</div>
+                <div class="info-value">{{ document.full_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ document.email }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Phone</div>
+                <div class="info-value">{{ document.phone_number }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Aadhar Number</div>
+                <div class="info-value">{{ document.aadhar_number }}</div>
+            </div>
+        </div>
+
+        <h3>Land Details</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Survey Number</div>
+                <div class="info-value">{{ document.survey_number }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Area</div>
+                <div class="info-value">{{ document.area }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Owner Name</div>
+                <div class="info-value">{{ document.owner_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Location</div>
+                <div class="info-value">{{ document.city }}, {{ document.state }}</div>
+            </div>
+        </div>
+
+        {% if document.verified_by %}
+        <h3>Verification Details</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Verified By</div>
+                <div class="info-value">{{ document.verified_by.get_full_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Verified At</div>
+                <div class="info-value">{{ document.verified_at|date:"M d, Y H:i" }}</div>
+            </div>
+        </div>
+        {% if document.verifier_remarks %}
+        <div class="info-item" style="margin-top: 10px;">
+            <div class="info-label">Remarks</div>
+            <div class="info-value">{{ document.verifier_remarks }}</div>
+        </div>
+        {% endif %}
+        {% endif %}
+
+        <h3>Blockchain History</h3>
+        <div class="timeline">
+            {% if blockchain_history %}
+                {% for item in blockchain_history %}
+                <div class="timeline-item">
+                    <strong>{{ item.document.status|title }}</strong><br>
+                    <small>Transaction: <code>{{ item.txId }}</code></small><br>
+                    <small>{{ item.timestamp }}</small>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No blockchain history available</p>
+            {% endif %}
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            {% if document.status == 'verified' and document.receipt_pdf %}
+            <a href="{% url 'download_receipt' document.receipt_number %}" 
+               style="display: inline-block; padding: 15px 30px; background: #27ae60; color: white; 
+                      text-decoration: none; border-radius: 5px; font-weight: bold;">
+                📄 Download Official Receipt
+            </a>
+            {% endif %}
+            <a href="{% url 'citizen_dashboard' %}" 
+               style="display: inline-block; padding: 15px 30px; background: #3498db; color: white; 
+                      text-decoration: none; border-radius: 5px; font-weight: bold; margin-left: 10px;">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+</html>

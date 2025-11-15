@@ -1,0 +1,152 @@
+# Configuration for Hyperledger Fabric Network - Land Record System
+
+Organizations:
+    - &OrdererOrg
+        Name: OrdererOrg
+        ID: OrdererMSP
+        MSPDir: ../organizations/ordererOrganizations/landrecord.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('OrdererMSP.member')"
+            Writers:
+                Type: Signature
+                Rule: "OR('OrdererMSP.member')"
+            Admins:
+                Type: Signature
+                Rule: "OR('OrdererMSP.admin')"
+
+    - &CitizenOrg
+        Name: CitizenMSP
+        ID: CitizenMSP
+        MSPDir: ../organizations/peerOrganizations/citizen.landrecord.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('CitizenMSP.admin', 'CitizenMSP.peer', 'CitizenMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('CitizenMSP.admin', 'CitizenMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('CitizenMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('CitizenMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.citizen.landrecord.com
+              Port: 7051
+
+    - &VerifierOrg
+        Name: VerifierMSP
+        ID: VerifierMSP
+        MSPDir: ../organizations/peerOrganizations/verifier.landrecord.com/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('VerifierMSP.admin', 'VerifierMSP.peer', 'VerifierMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('VerifierMSP.admin', 'VerifierMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('VerifierMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('VerifierMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.verifier.landrecord.com
+              Port: 9051
+
+Capabilities:
+    Channel: &ChannelCapabilities
+        V2_0: true
+    Orderer: &OrdererCapabilities
+        V2_0: true
+    Application: &ApplicationCapabilities
+        V2_0: true
+
+Application: &ApplicationDefaults
+    Organizations:
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+        LifecycleEndorsement:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Endorsement"
+        Endorsement:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Endorsement"
+    Capabilities:
+        <<: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+    OrdererType: solo
+    Addresses:
+        - orderer.landrecord.com:7050
+    BatchTimeout: 2s
+    BatchSize:
+        MaxMessageCount: 10
+        AbsoluteMaxBytes: 99 MB
+        PreferredMaxBytes: 512 KB
+    Organizations:
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+        BlockValidation:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+
+Channel: &ChannelDefaults
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+    Capabilities:
+        <<: *ChannelCapabilities
+
+Profiles:
+    TwoOrgsOrdererGenesis:
+        <<: *ChannelDefaults
+        Orderer:
+            <<: *OrdererDefaults
+            Organizations:
+                - *OrdererOrg
+            Capabilities:
+                <<: *OrdererCapabilities
+        Consortiums:
+            LandRecordConsortium:
+                Organizations:
+                    - *CitizenOrg
+                    - *VerifierOrg
+    
+    TwoOrgsChannel:
+        Consortium: LandRecordConsortium
+        <<: *ChannelDefaults
+        Application:
+            <<: *ApplicationDefaults
+            Organizations:
+                - *CitizenOrg
+                - *VerifierOrg
+            Capabilities:
+                <<: *ApplicationCapabilities

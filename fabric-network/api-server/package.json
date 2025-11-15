@@ -1,0 +1,32 @@
+{
+  "name": "landrecord-api-server",
+  "version": "1.0.0",
+  "description": "API server for Hyperledger Fabric Land Record System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server-dev.js",
+    "dev:watch": "nodemon server-dev.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "fabric-network": "^2.2.20",
+    "fabric-ca-client": "^2.2.20",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "multer": "^1.4.5-lts.1",
+    "form-data": "^4.0.0",
+    "axios": "^1.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "keywords": [
+    "hyperledger",
+    "fabric",
+    "blockchain",
+    "land-records"
+  ],
+  "author": "",
+  "license": "ISC"
+}

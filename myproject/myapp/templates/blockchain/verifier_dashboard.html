@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Verifier Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Verifier Dashboard</h2>
+            <p class="text-muted">Review and verify land documents on blockchain</p>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Verification</h5>
+                    <h2>{{ pending_count }}</h2>
+                    <p class="card-text">Documents awaiting review</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Verified Today</h5>
+                    <h2>{{ verified_today }}</h2>
+                    <p class="card-text">Documents verified today</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Your Verifications</h5>
+                    <h2>{{ my_verified_documents.count }}</h2>
+                    <p class="card-text">Total verified by you</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Documents -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h4>Pending Documents (Needs Verification)</h4>
+                </div>
+                <div class="card-body">
+                    {% if pending_documents %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Receipt #</th>
+                                    <th>Citizen Name</th>
+                                    <th>Survey Number</th>
+                                    <th>Location</th>
+                                    <th>Submitted</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for doc in pending_documents %}
+                                <tr>
+                                    <td><strong>{{ doc.receipt_number }}</strong></td>
+                                    <td>{{ doc.full_name }}</td>
+                                    <td>{{ doc.survey_number }}</td>
+                                    <td>{{ doc.city }}, {{ doc.state }}</td>
+                                    <td>{{ doc.created_at|date:"M d, Y H:i" }}</td>
+                                    <td>
+                                        <a href="{% url 'verify_document' doc.receipt_number %}" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-check-circle"></i> Review & Verify
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-check"></i> All Caught Up!</h5>
+                        <p class="mb-0">No pending documents for verification.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recently Verified -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4>Recently Verified by You</h4>
+                </div>
+                <div class="card-body">
+                    {% if my_verified_documents %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Receipt #</th>
+                                    <th>Citizen Name</th>
+                                    <th>Survey Number</th>
+                                    <th>Status</th>
+                                    <th>Verified At</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for doc in my_verified_documents %}
+                                <tr>
+                                    <td><strong>{{ doc.receipt_number }}</strong></td>
+                                    <td>{{ doc.full_name }}</td>
+                                    <td>{{ doc.survey_number }}</td>
+                                    <td>
+                                        {% if doc.status == 'verified' %}
+                                            <span class="badge bg-success">Verified</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ doc.verified_at|date:"M d, Y H:i" }}</td>
+                                    <td>{{ doc.verifier_remarks|truncatewords:10 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <p class="mb-0">You haven't verified any documents yet.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blockchain Info -->
+    <div class="row mt-4 mb-4">
+        <div class="col-md-12">
+            <div class="alert alert-primary">
+                <h5><i class="fas fa-cubes"></i> Blockchain-Powered Verification</h5>
+                <p class="mb-0">All verification actions are recorded immutably on Hyperledger Fabric blockchain,
+                ensuring transparency and preventing tampering.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

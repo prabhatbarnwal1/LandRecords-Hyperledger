@@ -1,0 +1,25 @@
+# Crypto configuration for Land Record Network
+
+OrdererOrgs:
+  - Name: Orderer
+    Domain: landrecord.com
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer
+
+PeerOrgs:
+  - Name: Citizen
+    Domain: citizen.landrecord.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1
+
+  - Name: Verifier
+    Domain: verifier.landrecord.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1
