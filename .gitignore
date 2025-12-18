@@ -1,58 +1,401 @@
-# Byte-compiled / cache files
+################################################################################
+# Land Record Management System - .gitignore
+# This file specifies intentionally untracked files that Git should ignore
+################################################################################
+
+#==============================================================================
+# Python / Django
+#==============================================================================
+
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 
-# Django stuff:
+# Django stuff
 *.log
 *.pot
 *.pyc
 db.sqlite3
-media/
+db.sqlite3-journal
+local_settings.py
+
+# Django migrations (comment out if you want to track migrations)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Django static files
 staticfiles/
+static_root/
+/static/
 
-# If your project uses PostgreSQL or MySQL, comment db.sqlite3 and add your DB-specific files if needed
+# Django media files (uploaded content - be careful with this)
+media/
+# Keep some example files by uncommenting:
+# !media/.gitkeep
 
-# Environment Variables
-.env
-*.env
+# Django secret key
+secret.txt
 
-# Virtual environment
+#==============================================================================
+# Python Virtual Environments
+#==============================================================================
+
 venv/
 ENV/
 env/
 .venv/
+.env/
+env.bak/
+venv.bak/
+pythonenv*/
 
-# VS Code settings
+#==============================================================================
+# Environment Variables & Secrets
+#==============================================================================
+
+# CRITICAL: Never commit these!
+.env
+.env.local
+.env.*.local
+*.env
+.envrc
+
+# Backup of env files
+.env.backup
+.env.production
+.env.development
+
+#==============================================================================
+# Node.js / npm
+#==============================================================================
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+#==============================================================================
+# Hyperledger Fabric / Blockchain
+#==============================================================================
+
+# Fabric network artifacts
+fabric-network/organizations/peerOrganizations/
+fabric-network/organizations/ordererOrganizations/
+fabric-network/system-genesis-block/*.block
+fabric-network/channel-artifacts/*.block
+fabric-network/channel-artifacts/*.tx
+
+# Chaincode packages
+*.tar.gz
+fabric-network/*.tar.gz
+
+# Fabric binaries (if stored in project)
+fabric-samples/
+fabric-binaries/
+bin/configtxgen
+bin/cryptogen
+bin/peer
+bin/orderer
+
+# Fabric CA
+fabric-ca-client/
+fabric-ca-server/
+
+# Hyperledger Composer (if used)
+.composer/
+
+# Wallet files
+wallet/
+*.id
+
+#==============================================================================
+# Go (for chaincode)
+#==============================================================================
+
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go modules
+go.sum
+# Uncomment if you want to ignore vendor directory
+# vendor/
+
+#==============================================================================
+# IDE / Editor Files
+#==============================================================================
+
+# Visual Studio Code
 .vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
 
-# Mac/Linux/Windows system files
+# PyCharm / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.*.sw[a-z]
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.#*
+
+#==============================================================================
+# Operating System Files
+#==============================================================================
+
+# macOS
 .DS_Store
-Thumbs.db
+.AppleDouble
+.LSOverride
+._*
 
-# Pytest
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+.nfs*
+
+#==============================================================================
+# Testing & Coverage
+#==============================================================================
+
+# Unit test / coverage reports
 htmlcov/
+.tox/
+.nox/
 .coverage
+.coverage.*
 .cache
 nosetests.xml
 coverage.xml
 *.cover
 *.py,cover
+.hypothesis/
+.pytest_cache/
 
-# Pipenv
-Pipfile.lock
+# Pytest
+.pytest_cache/
 
+#==============================================================================
+# Documentation Build
+#==============================================================================
+
+docs/_build/
+docs/.doctrees/
+site/
+
+#==============================================================================
 # Jupyter Notebook
-.ipynb_checkpoints
+#==============================================================================
 
-# mypy
+.ipynb_checkpoints
+*.ipynb
+
+#==============================================================================
+# Backup & Temporary Files
+#==============================================================================
+
+*.bak
+*.backup
+*.tmp
+*.temp
+*~
+.~*
+*.orig
+
+# Log files
+*.log
+logs/
+*.log.*
+
+#==============================================================================
+# Compiled Source & Build Artifacts
+#==============================================================================
+
+*.class
+*.o
+*.a
+
+#==============================================================================
+# Archives & Compressed Files
+#==============================================================================
+
+# Don't commit large archives
+# *.zip
+# *.tar
+# *.tar.gz
+# *.rar
+# *.7z
+
+#==============================================================================
+# Database Files
+#==============================================================================
+
+# SQLite
+*.sqlite
+*.sqlite3
+*.db
+
+# PostgreSQL
+*.pgsql
+
+# MySQL
+*.sql
+*.mysql
+
+#==============================================================================
+# Certificate & Key Files
+#==============================================================================
+
+# CRITICAL: Never commit private keys or certificates!
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*.cer
+!fabric-network/organizations/**/*.pem
+
+# SSH keys
+id_rsa
+id_dsa
+*.pub
+
+#==============================================================================
+# Docker
+#==============================================================================
+
+# Docker volumes (if any stored locally)
+.docker/
+docker-compose.override.yml
+
+#==============================================================================
+# Monitoring & Profiling
+#==============================================================================
+
+*.prof
+*.trace
+
+#==============================================================================
+# Misc
+#==============================================================================
+
+# Thumbnails
+*.thumb
+
+# Files that might appear on external disks
+.Spotlight-V100
+.Trashes
+
+# MyPy
 .mypy_cache/
 .dmypy.json
 dmypy.json
 
-# PyCharm
-.idea/
+# Pyre type checker
+.pyre/
 
-# Local test/experiment folders
-test/
-tests/
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# Pipenv
+Pipfile.lock
+
+# Poetry
+poetry.lock
+
+#==============================================================================
+# Project-Specific Exclusions
+#==============================================================================
+
+# Uploaded receipts and pattas (large files - use IPFS instead)
+myproject/media/receipts/*.pdf
+myproject/media/pattas/*.pdf
+myproject/media/documents/*.pdf
+myproject/media/test_pattas/*.pdf
+
+# Keep directory structure
+!myproject/media/receipts/.gitkeep
+!myproject/media/pattas/.gitkeep
+!myproject/media/documents/.gitkeep
+
+# Cleanup scripts output
+cleanup-*.txt
+deployment-*.txt
+
+# Test data
+test_data/
+sample_data/
+
+# Local configuration overrides
+local_config.py
+local_settings.py
+
+################################################################################
+# End of .gitignore
+################################################################################
